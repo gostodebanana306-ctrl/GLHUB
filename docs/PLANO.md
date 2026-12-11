@@ -12,7 +12,7 @@
 | **Next.js (App Router) + React + TypeScript** | Páginas renderizadas no servidor → cada projeto/documento tem URL própria e indexável (metadados, Open Graph, sitemap). |
 | **Server Actions** para edição | A interface edita os mesmos arquivos que o Claude edita. Uma única fonte de verdade. |
 | **Ícones generativos determinísticos** | Cada projeto ganha um ícone único (gradiente + glifo geométrico) derivado do slug — o mesmo em qualquer lugar, inclusive favicon e imagem de compartilhamento. |
-| **Sincronização git opcional** (`HUB_GIT_SYNC=1`) | O servidor faz commit/push das edições da interface e puxa as do Claude: o ciclo humano ↔ Claude fica fechado. |
+| **GitHub como armazenamento** (`HUB_GIT_REPO`) | O servidor clona o repo, faz commit/push de cada edição e puxa as do Claude. Roda até em hospedagem gratuita sem disco ([DEPLOY.md](DEPLOY.md)). |
 | **Sem dependências pesadas de UI** | CSS próprio com design tokens → controle total da estética, leve e rápido. |
 
 ## 2. Modelo de dados
@@ -62,5 +62,6 @@ diagramas Mermaid nos documentos, senha opcional para edição, exportação JSO
 7. ✅ SEO: metadados, Open Graph, sitemap, ícones por rota
 8. ✅ Integração Claude: CLAUDE.md, skills, CLI `hub`
 9. ✅ Projetos de exemplo, guia, README, verificação visual
-10. Evoluções futuras: login por conta (OAuth), notificações (e-mail/WhatsApp), integração com GitHub Issues,
+10. ✅ Publicação: GitHub como armazenamento, `render.yaml` (gratuito), `railway.json`, `/api/saude`, [DEPLOY.md](DEPLOY.md)
+11. Evoluções futuras: login por conta (OAuth), notificações (e-mail/WhatsApp), integração com GitHub Issues,
     reações nos comentários, histórico de versões dos documentos pela interface (via git)

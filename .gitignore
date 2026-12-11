@@ -7,3 +7,4 @@ next-env.d.ts
 .env
 hub/.lixeira/
 .DS_Store
+.hub-data/

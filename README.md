@@ -82,25 +82,21 @@ npm run hub -- show <slug>     # projeto completo com ids
 
 ## Colocando no ar para o grupo
 
-O hub precisa de um servidor Node com disco persistente (ele grava arquivos). Funciona em uma VPS, Railway,
-Render, Fly.io etc. — **não** em hospedagem serverless sem disco (ex.: Vercel).
+**Guia passo a passo: [`docs/DEPLOY.md`](docs/DEPLOY.md).**
 
-```bash
-npm run build
-npm start            # porta 3000
-```
-
-Variáveis (veja `.env.example`):
+O repositório do GitHub funciona como banco de dados: o servidor clona o repo ao subir, cada edição na interface
+vira um commit enviado à `main`, e as mudanças do Claude chegam por `git pull` a cada minuto. Por isso o hub roda
+até em hospedagem gratuita sem disco permanente, como o Render (`render.yaml` pronto). O Railway também funciona (`railway.json`).
 
 | Variável | Para quê |
 |---|---|
-| `HUB_URL` | URL pública — usada nos links, sitemap e imagens de compartilhamento |
-| `HUB_PASSCODE` | Senha para editar. Sem ela, quem acessa edita. Leitura continua pública |
-| `HUB_GIT_SYNC=1` | O servidor faz commit/push das edições e puxa as do Claude (requer git com permissão de push) |
+| `HUB_GIT_REPO` + `HUB_GIT_TOKEN` | Liga o modo "dados no GitHub" (token fine-grained, *Contents: read and write*) |
+| `HUB_PASSCODE` | Senha para editar. Sem ela, quem acessa edita. A leitura continua pública |
+| `HUB_URL` | Domínio próprio (no Render e no Railway o endereço é detectado sozinho) |
 | `HUB_NOINDEX=1` | Esconde o hub dos buscadores (os links continuam funcionando) |
-| `HUB_DIR` | Outra pasta de dados (padrão: `./hub`) |
+| `HUB_GIT_SYNC=1` | Alternativa: servidor com disco próprio rodando dentro de um clone do repo |
 
-Com Docker: `docker build -t glhub . && docker run -p 3000:3000 -v $(pwd)/hub:/app/hub glhub`.
+O estado da sincronização aparece em `/api/saude`.
 
 ## Desenvolvimento
 

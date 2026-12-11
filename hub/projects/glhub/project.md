@@ -139,20 +139,28 @@ phases:
         due: 2026-12-21
   - id: f-hub-5
     title: No ar
-    status: pendente
+    status: em-andamento
     goal: Hospedar para todo o grupo acessar.
     start: 2026-12-21
     end: 2027-01-31
     tasks:
+      - id: t-kc5sckb5
+        title: Preparar publicação (GitHub como armazenamento, Render e Railway)
+        status: done
+        assignee: claude
+        due: 2026-12-11
+        notes: Ver docs/DEPLOY.md. render.yaml (plano gratuito), railway.json e /api/saude prontos.
       - id: t-hub-12
         title: Escolher hospedagem (VPS, Railway ou Render) e configurar HUB_URL
         status: todo
         assignee: bruno
         due: 2027-01-10
+        notes: Recomendação do Claude — Render gratuito via Blueprint (render.yaml). HUB_URL é detectada sozinha.
       - id: t-hub-13
         title: Ativar senha de edição e sincronização git
         status: todo
         assignee: bruno
+        notes: Criar token fine-grained (Contents read/write) e preencher HUB_GIT_TOKEN e HUB_PASSCODE no painel.
       - id: t-hub-14
         title: Cadastrar todos os projetos reais do grupo
         status: todo

@@ -24,10 +24,11 @@ import { LEVELS, PHASE_STATUSES, PRIORITIES, PROJECT_STATUSES, TASK_STATUSES } f
 import { clamp, SLUG_RE, slugify, today, uid } from './util'
 import { scheduleGitSync } from './gitsync'
 
+// Resolvido a cada chamada: em produção, instrumentation.ts aponta HUB_DIR para o clone do repositório.
 // O hub é lido em tempo de execução; outputFileTracingIncludes (next.config) cuida do deploy.
-export const HUB_DIR = path.resolve(/*turbopackIgnore: true*/ process.env.HUB_DIR ?? path.join(process.cwd(), 'hub'))
-const PROJECTS_DIR = path.join(HUB_DIR, 'projects')
-const TRASH_DIR = path.join(HUB_DIR, '.lixeira')
+export const hubDir = () => path.resolve(/*turbopackIgnore: true*/ process.env.HUB_DIR ?? path.join(process.cwd(), 'hub'))
+const projectsDir = () => path.join(hubDir(), 'projects')
+const trashDir = () => path.join(hubDir(), '.lixeira')
 
 // ───────────────────────────── frontmatter ─────────────────────────────
 
@@ -223,7 +224,7 @@ async function withLock<T>(key: string, fn: () => Promise<T>): Promise<T> {
 
 export const projectDir = (slug: string) => {
   assertSlug(slug)
-  return path.join(PROJECTS_DIR, slug)
+  return path.join(projectsDir(), slug)
 }
 
 // ───────────────────────────── hub ─────────────────────────────
@@ -235,7 +236,7 @@ const DEFAULT_HUB: HubConfig = {
 }
 
 export async function readHub(): Promise<HubConfig> {
-  const raw = await readText(path.join(HUB_DIR, 'hub.yml'))
+  const raw = await readText(path.join(hubDir(), 'hub.yml'))
   if (!raw) return DEFAULT_HUB
   const data = (yaml.load(raw, { schema: yaml.CORE_SCHEMA }) ?? {}) as Record<string, unknown>
   const members = arr<Record<string, unknown>>(data.members).map(
@@ -257,7 +258,7 @@ export async function writeHub(cfg: HubConfig) {
     '# Configuração do hub. Editável pela interface (Equipe) ou diretamente.\n' +
     '# members[].id é usado como referência em owner/members/assignee dos projetos.\n'
   await writeAtomic(
-    path.join(HUB_DIR, 'hub.yml'),
+    path.join(hubDir(), 'hub.yml'),
     header + yaml.dump(clean(cfg), { schema: yaml.CORE_SCHEMA, lineWidth: 110, quotingType: '"' }),
   )
   scheduleGitSync('equipe atualizada')
@@ -267,7 +268,7 @@ export async function writeHub(cfg: HubConfig) {
 
 export async function listProjectSlugs(): Promise<string[]> {
   try {
-    const entries = await fs.readdir(PROJECTS_DIR, { withFileTypes: true })
+    const entries = await fs.readdir(projectsDir(), { withFileTypes: true })
     return entries.filter((e) => e.isDirectory() && SLUG_RE.test(e.name)).map((e) => e.name)
   } catch {
     return []
@@ -276,7 +277,7 @@ export async function listProjectSlugs(): Promise<string[]> {
 
 export async function getProject(slug: string): Promise<Project | null> {
   if (!SLUG_RE.test(slug)) return null
-  const raw = await readText(path.join(PROJECTS_DIR, slug, 'project.md'))
+  const raw = await readText(path.join(projectsDir(), slug, 'project.md'))
   if (raw === null) return null
   const { data, body } = parseFrontmatter(raw)
   return normProject(slug, data, body)
@@ -308,7 +309,7 @@ export async function uniqueSlug(base: string): Promise<string> {
   const root = slugify(base) || 'projeto'
   let slug = root
   let i = 2
-  while (await exists(path.join(PROJECTS_DIR, slug))) slug = `${root}-${i++}`
+  while (await exists(path.join(projectsDir(), slug))) slug = `${root}-${i++}`
   return slug
 }
 
@@ -359,8 +360,8 @@ export async function createProject(input: Partial<Project> & { title: string },
 
 export async function archiveProject(slug: string, author: string) {
   const dir = projectDir(slug)
-  await fs.mkdir(TRASH_DIR, { recursive: true })
-  await fs.rename(dir, path.join(TRASH_DIR, `${slug}-${Date.now()}`))
+  await fs.mkdir(trashDir(), { recursive: true })
+  await fs.rename(dir, path.join(trashDir(), `${slug}-${Date.now()}`))
   scheduleGitSync(`projeto ${slug} removido por ${author}`)
 }
 
@@ -522,7 +523,7 @@ export async function allActivity(limit = 40): Promise<Activity[]> {
 // ───────────────────────────── estratégia ─────────────────────────────
 
 export async function getStrategy(): Promise<Strategy> {
-  const raw = (await readText(path.join(HUB_DIR, 'strategy.md'))) ?? ''
+  const raw = (await readText(path.join(hubDir(), 'strategy.md'))) ?? ''
   const { data, body } = parseFrontmatter(raw)
   return {
     vision: str(data.vision, 'Defina a visão do grupo: aonde queremos chegar juntos?'),
@@ -543,6 +544,6 @@ export async function getStrategy(): Promise<Strategy> {
 
 export async function saveStrategy(s: Strategy) {
   const { body, ...meta } = s
-  await writeAtomic(path.join(HUB_DIR, 'strategy.md'), dumpFrontmatter(meta, body))
+  await writeAtomic(path.join(hubDir(), 'strategy.md'), dumpFrontmatter(meta, body))
   scheduleGitSync('estratégia atualizada')
 }

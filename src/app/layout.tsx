@@ -6,6 +6,7 @@ import { Shell } from '@/components/Shell'
 import { listProjects, readHub } from '@/lib/store'
 import { canEdit, currentMemberId, passcodeRequired } from '@/lib/session'
 import { projectProgress } from '@/lib/derive'
+import { baseUrl } from '@/lib/url'
 
 export const dynamic = 'force-dynamic'
 
@@ -16,7 +17,7 @@ const mono = JetBrains_Mono({ subsets: ['latin'], variable: '--font-mono-face', 
 export async function generateMetadata(): Promise<Metadata> {
   const hub = await readHub()
   return {
-    metadataBase: new URL(process.env.HUB_URL ?? 'http://localhost:3000'),
+    metadataBase: new URL(baseUrl()),
     title: { default: `${hub.name} — ${hub.tagline}`, template: `%s · ${hub.name}` },
     description: hub.tagline,
     openGraph: { siteName: hub.name, type: 'website', locale: 'pt_BR' },

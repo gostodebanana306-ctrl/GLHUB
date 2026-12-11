@@ -14,9 +14,13 @@
 - 2026-12-10 — Arquivos como banco de dados (em vez de Postgres/Supabase): o Claude edita direto, tudo versionado.
 - 2026-12-10 — Ícones generativos determinísticos a partir do slug (sem upload de imagem obrigatório).
 - 2026-12-11 — Atividade em `activity.jsonl` (append-only) para reduzir conflitos de merge.
+- 2026-12-11 — Publicação: o repositório GitHub é o armazenamento (`HUB_GIT_REPO`). O servidor clona a `main`,
+  faz commit/push de cada edição e puxa a cada 60 s. Permite o Render gratuito. Em conflito, `activity.jsonl` usa
+  merge=union e, no restante, a edição da interface prevalece. Guia: `docs/DEPLOY.md`.
 
 ## Próximos passos sugeridos
 
-- Hospedar o hub (fase "No ar") e ativar `HUB_PASSCODE` + `HUB_GIT_SYNC`.
+- Merge do código na `main`, depois @bruno cria o serviço no Render (Blueprint), com token e `HUB_PASSCODE`.
+- Depois do deploy: conferir `/api/saude` e compartilhar o link com o grupo.
 - Rodar `/relatorio-hub` toda segunda-feira.
 - Cadastrar os projetos reais do grupo e arquivar os exemplos.
