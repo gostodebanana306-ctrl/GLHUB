@@ -1,0 +1,2 @@
+# Linhas de atividade de pessoas diferentes nunca conflitam: o git junta as duas versões.
+hub/**/activity.jsonl merge=union

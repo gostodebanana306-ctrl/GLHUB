@@ -1,0 +1,23 @@
+# Configuração do hub. Editável pela interface (Equipe) ou diretamente.
+# members[].id é usado como referência em owner/members/assignee dos projetos.
+# ⚠️ Os membros abaixo são exemplos: troque pelos nomes reais do grupo (página Equipe).
+name: GLHUB
+tagline: Hub de criações e projetos compartilhados
+members:
+  - id: ana
+    name: Ana Lima
+    role: Produto & estratégia
+    color: "#8b7cff"
+  - id: bruno
+    name: Bruno Costa
+    role: Desenvolvimento
+    color: "#3ec7e0"
+  - id: carla
+    name: Carla Mendes
+    role: Design & marca
+    color: "#f472b6"
+  - id: claude
+    name: Claude
+    role: IA colaboradora
+    color: "#d97757"
+    ai: true

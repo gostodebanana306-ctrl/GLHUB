@@ -1,0 +1,4 @@
+{"id":"a-l1","ts":"2026-11-15T16:00:00.000Z","author":"carla","type":"create","text":"criou o projeto **Loja de Presets**"}
+{"id":"a-l2","ts":"2026-12-02T19:00:00.000Z","author":"carla","type":"task","text":"concluiu **Pacote \"Verão analógico\"** ✓"}
+{"id":"a-l3","ts":"2026-12-08T22:00:00.000Z","author":"carla","type":"task","text":"moveu **Pacote \"Minimal\"** para Revisão"}
+{"id":"a-l4","ts":"2026-12-10T12:00:00.000Z","author":"claude","type":"claude","text":"alertou: **Página de vendas** passou do prazo — sugerido lançar com 2 pacotes se necessário"}
