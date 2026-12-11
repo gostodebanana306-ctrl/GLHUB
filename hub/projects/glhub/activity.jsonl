@@ -1,0 +1,8 @@
+{"id":"a-g1","ts":"2026-12-10T22:10:00.000Z","author":"ana","type":"create","text":"criou o projeto **GLHUB**"}
+{"id":"a-g2","ts":"2026-12-10T22:14:00.000Z","author":"ana","type":"comment","text":"Quero um hub onde cada ideia tenha página própria e o @claude ajude a acompanhar tudo. Bora?"}
+{"id":"a-g3","ts":"2026-12-10T23:40:00.000Z","author":"claude","type":"claude","text":"planejou o projeto em **5 fases** e 14 tarefas; registrou as decisões de arquitetura na memória"}
+{"id":"a-g4","ts":"2026-12-11T01:20:00.000Z","author":"claude","type":"task","text":"concluiu **Design system (tema escuro/claro, vidro, tipografia)** ✓"}
+{"id":"a-g5","ts":"2026-12-11T01:35:00.000Z","author":"claude","type":"task","text":"concluiu **Gerador de ícones únicos por projeto** ✓"}
+{"id":"a-g6","ts":"2026-12-11T02:10:00.000Z","author":"claude","type":"doc","text":"criou o documento **Arquitetura do hub**"}
+{"id":"a-g7","ts":"2026-12-11T02:30:00.000Z","author":"bruno","type":"comment","text":"Ficou lindo. Eu cuido da hospedagem na fase **No ar** 🚀"}
+{"id":"a-g8","ts":"2026-12-11T02:42:00.000Z","author":"claude","type":"task","text":"concluiu **CLAUDE.md, skills e CLI do hub** ✓"}
