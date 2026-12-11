@@ -7,8 +7,9 @@ import { listProjects, readHub } from '@/lib/store'
 import { canEdit, currentMemberId, passcodeRequired } from '@/lib/session'
 import { projectProgress } from '@/lib/derive'
 import { baseUrl } from '@/lib/url'
+import { STATIC } from '@/lib/mode'
+import { connection } from 'next/server'
 
-export const dynamic = 'force-dynamic'
 
 const inter = Inter({ subsets: ['latin'], variable: '--font-inter', display: 'swap' })
 const serif = Instrument_Serif({ subsets: ['latin'], weight: '400', style: ['normal', 'italic'], variable: '--font-serif', display: 'swap' })
@@ -34,6 +35,9 @@ export const viewport: Viewport = {
 const themeScript = `try{var t=localStorage.getItem('glhub-theme');if(t)document.documentElement.dataset.theme=t}catch(e){}`
 
 export default async function RootLayout({ children }: { children: React.ReactNode }) {
+  // No servidor, tudo é renderizado a cada visita (os arquivos do hub mudam a qualquer momento).
+  // No site estático, tudo é gerado uma vez no build.
+  if (!STATIC) await connection()
   const [hub, projects, me, editable] = await Promise.all([readHub(), listProjects(), currentMemberId(), canEdit()])
   const summaries = projects.map((p) => ({
     slug: p.slug,

@@ -2,11 +2,13 @@ import type { Metadata } from 'next'
 import { getStrategy, listProjects } from '@/lib/store'
 import { toCardData } from '@/lib/derive'
 import { ProjectsBrowser } from '@/components/ProjectsBrowser'
+import { STATIC } from '@/lib/mode'
 
 export const metadata: Metadata = { title: 'Projetos', description: 'Todas as criações e projetos do grupo.' }
 
 export default async function ProjetosPage({ searchParams }: { searchParams: Promise<{ status?: string; tag?: string }> }) {
-  const [projects, strategy, sp] = await Promise.all([listProjects(), getStrategy(), searchParams])
+  // No site estático os filtros vêm da URL no navegador (ProjectsBrowser).
+  const [projects, strategy, sp] = await Promise.all([listProjects(), getStrategy(), STATIC ? ({} as { status?: string; tag?: string }) : searchParams])
   return (
     <div className="col" style={{ gap: 24 }}>
       <header className="reveal">

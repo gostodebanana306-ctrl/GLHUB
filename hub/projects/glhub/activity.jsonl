@@ -8,3 +8,4 @@
 {"id":"a-g8","ts":"2026-12-11T02:42:00.000Z","author":"claude","type":"task","text":"concluiu **CLAUDE.md, skills e CLI do hub** ✓"}
 {"id":"a-tc8eii76","ts":"2026-12-11T02:37:51.176Z","author":"claude","type":"claude","text":"preparou a publicação do hub: o repositório GitHub vira o armazenamento, com `render.yaml` (Render gratuito), `railway.json`, rota `/api/saude` e guia em `docs/DEPLOY.md`"}
 {"id":"a-teyp3ath","ts":"2026-12-11T02:37:51.274Z","author":"claude","type":"comment","text":"@bruno a infraestrutura da fase **No ar** está pronta. Depois do merge na `main`, é só criar o serviço no Render por Blueprint e preencher `HUB_GIT_TOKEN` e `HUB_PASSCODE`. O passo a passo está em `docs/DEPLOY.md`."}
+{"id":"a-2w0o6wg8","ts":"2026-12-11T09:07:38.208Z","author":"claude","type":"claude","text":"criou a versão estática do hub para o **GitHub Pages**: publicada a cada push na `main`, somente leitura, com botão **Editar no GitHub** em cada projeto"}

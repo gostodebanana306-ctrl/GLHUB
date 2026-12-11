@@ -17,12 +17,14 @@ import {
   Users,
   ArrowRight,
   Check,
+  Eye,
 } from 'lucide-react'
 import { useHub } from './HubProvider'
 import { Avatar } from './Avatar'
 import { ClaudeMark, ProjectIcon } from './ui'
 import { setIdentity } from '@/app/actions'
 import { STATUS_META } from '@/lib/util'
+import { githubRepoUrl, STATIC } from '@/lib/mode'
 
 const NAV = [
   { href: '/', label: 'Visão geral', icon: LayoutDashboard },
@@ -110,7 +112,7 @@ export function Shell({ children }: { children: ReactNode }) {
               <Plus /> <span className="hide-sm">Novo projeto</span>
             </Link>
           )}
-          <IdentityMenu />
+          {STATIC ? <ReadOnlyBadge /> : <IdentityMenu />}
         </header>
         <main className="content">{children}</main>
       </div>
@@ -132,6 +134,7 @@ export function Shell({ children }: { children: ReactNode }) {
 function useLiveRefresh() {
   const router = useRouter()
   useEffect(() => {
+    if (STATIC) return // site estático: não há servidor para trazer novidades
     const refresh = () => {
       const el = document.activeElement
       const typing = el && (el.tagName === 'TEXTAREA' || el.tagName === 'INPUT' || (el as HTMLElement).isContentEditable)
@@ -161,6 +164,23 @@ function ThemeToggle() {
     <button className="btn btn-ghost icon-btn" onClick={toggle} title="Alternar tema" aria-label="Alternar tema">
       {theme === 'dark' ? <Sun size={17} /> : <Moon size={17} />}
     </button>
+  )
+}
+
+/** Versão publicada no GitHub Pages: só leitura; a edição acontece pelo Claude ou pelo GitHub. */
+function ReadOnlyBadge() {
+  const repo = githubRepoUrl()
+  return (
+    <a
+      className="chip"
+      href={repo || undefined}
+      target="_blank"
+      rel="noreferrer"
+      title="Esta é a versão publicada do hub. Para editar, peça ao Claude ou altere os arquivos em hub/ no GitHub."
+      style={{ gap: 6, padding: '6px 12px' }}
+    >
+      <Eye size={14} /> <span className="hide-sm">Somente leitura</span>
+    </a>
   )
 }
 

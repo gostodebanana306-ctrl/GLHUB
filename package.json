@@ -8,7 +8,8 @@
     "build": "next build",
     "start": "next start",
     "typecheck": "tsc --noEmit",
-    "hub": "node scripts/hub.mjs"
+    "hub": "node scripts/hub.mjs",
+    "build:pages": "HUB_STATIC=1 next build && node scripts/pages-postbuild.mjs"
   },
   "dependencies": {
     "js-yaml": "^4.3.3",

@@ -121,7 +121,11 @@ O texto aceita **negrito**, `código` e @menções (`@ana`).
 - Modelo de dados em `src/lib/types.ts`; leitura/escrita em `src/lib/store.ts`; métricas em `src/lib/derive.ts`;
   mutações (Server Actions) em `src/app/actions.ts`; estilos em `src/app/globals.css` (design tokens no topo).
 - Se mudar o esquema, atualize **juntos**: `types.ts`, `store.ts` (normalização/serialização), `scripts/hub.mjs` (check) e este arquivo.
-- Produção ([docs/DEPLOY.md](docs/DEPLOY.md)): o servidor clona o repo e lê/grava `hub/` na branch `main`
-  (`src/lib/gitsync.ts`). Para uma mudança aparecer no hub publicado, ela precisa chegar à `main`; faça `git pull` antes,
-  porque o próprio hub também faz commits lá. Commits só em `hub/` não disparam novo deploy.
+- Produção ([docs/DEPLOY.md](docs/DEPLOY.md)): GitHub Pages (`HUB_STATIC=1`, `npm run build:pages`, somente leitura,
+  sem cookies nem Server Actions — `src/lib/mode.ts` e `src/app/actions.static.ts`) ou servidor, que clona o repo e lê/grava `hub/`
+  na branch `main` (`src/lib/gitsync.ts`). Rotas novas precisam funcionar nos dois modos: use `if (!STATIC) await connection()`
+  em vez de `dynamic = 'force-dynamic'` e `generateStaticParams` em rotas com parâmetros.
+  Para uma mudança aparecer no hub publicado, ela precisa chegar à `main`; faça `git pull` antes,
+  porque o próprio hub também faz commits lá. No servidor, commits só em `hub/` não disparam novo deploy;
+  no Pages, todo push na `main` republica o site.
 - Commits: mensagens em português; para alterações de dados use o prefixo `hub:` (ex.: `hub: planeja fases do Ritmo`).

@@ -5,6 +5,7 @@ import { phaseProgress, priorityRank, projectProgress } from '@/lib/derive'
 import { iconColors, resolveIcon } from '@/lib/icon'
 import { parseDate, PHASE_META } from '@/lib/util'
 import { PriorityBadge, ProjectIcon } from '@/components/ui'
+import { STATIC } from '@/lib/mode'
 
 export const metadata: Metadata = { title: 'Roadmap', description: 'Linha do tempo de todas as fases dos projetos.' }
 
@@ -12,7 +13,8 @@ const DAY = 86400000
 const MONTHS = ['jan', 'fev', 'mar', 'abr', 'mai', 'jun', 'jul', 'ago', 'set', 'out', 'nov', 'dez']
 
 export default async function RoadmapPage({ searchParams }: { searchParams: Promise<{ todos?: string }> }) {
-  const sp = await searchParams
+  // No site estático mostramos tudo (não há como alternar sem servidor).
+  const sp = STATIC ? { todos: '1' } : await searchParams
   const all = await listProjects()
   const projects = all
     .filter((p) => sp.todos || p.status !== 'concluido')
@@ -50,9 +52,11 @@ export default async function RoadmapPage({ searchParams }: { searchParams: Prom
             Todas as fases de todos os projetos em uma só visão. A linha laranja é hoje.
           </p>
         </div>
-        <Link href={sp.todos ? '/roadmap' : '/roadmap?todos=1'} className="btn btn-sm">
-          {sp.todos ? 'Ocultar concluídos' : 'Mostrar concluídos'}
-        </Link>
+        {!STATIC && (
+          <Link href={sp.todos ? '/roadmap' : '/roadmap?todos=1'} className="btn btn-sm">
+            {sp.todos ? 'Ocultar concluídos' : 'Mostrar concluídos'}
+          </Link>
+        )}
       </header>
 
       <div className="gantt reveal">

@@ -1,5 +1,5 @@
 'use client'
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { Brain, FileText, LayoutTemplate, ListChecks, MessagesSquare } from 'lucide-react'
 import { ProjectHeader } from './ProjectHeader'
 import { OverviewTab } from './OverviewTab'
@@ -31,6 +31,12 @@ export function ProjectView(props: {
 }) {
   const { project: p } = props
   const [tab, setTab] = useState<Tab>(TABS.some((t) => t.id === props.initialTab) ? (props.initialTab as Tab) : 'visao')
+  // Site estático: o HTML é o mesmo para qualquer ?aba=, então a aba é lida da URL no navegador.
+  useEffect(() => {
+    if (process.env.HUB_STATIC !== '1') return
+    const a = new URLSearchParams(window.location.search).get('aba')
+    if (a && TABS.some((t) => t.id === a)) setTab(a as Tab)
+  }, [])
   const select = (t: Tab) => {
     setTab(t)
     const u = new URL(window.location.href)

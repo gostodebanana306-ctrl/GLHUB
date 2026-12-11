@@ -1,6 +1,38 @@
 # Colocando o GLHUB no ar
 
-O GLHUB guarda tudo em arquivos (`hub/`). Na hospedagem, **o próprio repositório do GitHub é o banco de dados**:
+Existem duas formas. Dá para começar pela primeira e migrar para a segunda depois, porque os dados são os mesmos (`hub/`).
+
+| | **GitHub Pages** (site estático) | **Servidor** (Render ou Railway) |
+|---|---|---|
+| Custo | Grátis | Grátis (Render, hiberna) ou ≈ US$ 5/mês |
+| Configuração | 1 clique nas configurações do repositório | Conta na hospedagem + token |
+| Ver projetos, roadmap, prioridades e documentos | ✅ | ✅ |
+| Editar pela interface (tarefas, comentários, uploads) | ❌ somente leitura | ✅ |
+| Como as mudanças entram | Claude ou o grupo editam `hub/` e enviam à `main`; o site se atualiza em cerca de 1 minuto | Pela interface ou pelo git |
+
+## Opção 1 — GitHub Pages (mais simples)
+
+O workflow `.github/workflows/pages.yml` gera o hub como HTML a cada push na `main` e publica em
+**`https://<usuario>.github.io/<repositorio>/`**. Para este repositório, o endereço é
+`https://gostodebanana306-ctrl.github.io/GLHUB/`.
+
+1. O código precisa estar na `main`: faça o merge do pull request do GLHUB.
+2. No GitHub, abra o repositório e vá em **Settings → Pages → Build and deployment → Source: GitHub Actions**.
+3. Em **Actions**, rode o workflow **"Publicar no GitHub Pages"** (*Run workflow*) ou faça qualquer push na `main`.
+   Em 1 a 2 minutos o site está no ar.
+
+Como funciona no dia a dia:
+- A página de cada projeto tem o botão **"Editar no GitHub"**, que abre o `project.md` no editor do próprio GitHub.
+  Ao salvar (commit na `main`), o site é atualizado sozinho.
+- Peça ao Claude ("/evoluir-projeto ritmo", "/relatorio-hub"…). Quando as mudanças dele chegam à `main`, o site é atualizado.
+- O GitHub Pages gratuito exige repositório **público**, então tudo o que está em `hub/` fica visível.
+  Para um hub privado, use a opção 2 com o repositório privado, ou o Pages privado dos planos pagos do GitHub.
+
+Para testar localmente: `npm run build:pages` gera o site em `out/`.
+
+## Opção 2 — Servidor com edição pela interface
+
+O próprio repositório do GitHub é o banco de dados:
 
 ```
   navegador ──► servidor GLHUB ──(commit + push a cada edição)──► GitHub (branch main)
@@ -16,7 +48,7 @@ O GLHUB guarda tudo em arquivos (`hub/`). Na hospedagem, **o próprio repositór
 - Como os dados nunca ficam só no disco do servidor, dá para usar hospedagem **gratuita**, sem disco permanente.
 - Em conflito, o registro de atividades junta as duas versões. Num trecho editado dos dois lados, vale a edição feita pela interface; a outra versão continua no histórico do git.
 
-## Antes de começar
+### Antes de começar
 
 1. **O código precisa estar na `main`.** A hospedagem lê a branch `main`. Faça o merge do pull request do GLHUB.
 2. **Visibilidade.** Se o repositório for **público**, qualquer pessoa vê os projetos, documentos e anexos no GitHub.
@@ -29,7 +61,7 @@ O GLHUB guarda tudo em arquivos (`hub/`). Na hospedagem, **o próprio repositór
    - Anote a data de validade para renovar o token antes que ele expire.
    - Copie o token (`github_pat_…`). Ele vai **só** no painel da hospedagem: nunca no código nem no chat.
 
-## Opção A — Render (gratuito, recomendado para começar)
+### Render (gratuito)
 
 1. Crie uma conta em [render.com](https://render.com) entrando com o GitHub.
 2. *New* → **Blueprint** → escolha o repositório GLHUB. O Render lê o `render.yaml` da raiz.
@@ -46,7 +78,7 @@ Para mantê-lo sempre acordado, um monitor gratuito (por exemplo, UptimeRobot) p
 
 Se o repositório não se chamar `gostodebanana306-ctrl/GLHUB`, ajuste `HUB_GIT_REPO` no `render.yaml` ou no painel.
 
-## Opção B — Railway (≈ US$ 5/mês, sem hibernação)
+### Railway (≈ US$ 5/mês, sem hibernação)
 
 1. [railway.com](https://railway.com) → *New Project* → **Deploy from GitHub repo** → GLHUB. O `railway.json` já configura o build.
 2. Em *Variables*, adicione:
@@ -85,6 +117,8 @@ disparam um novo deploy automaticamente.
 | `HUB_URL` | Endereço público, se usar domínio próprio. |
 | `HUB_NOINDEX` | `1` esconde o hub dos buscadores. |
 | `HUB_DATA_DIR` | Onde fica o clone (padrão `.hub-data`). No Railway, com volume, aponte para o volume. |
+| `HUB_STATIC` | `1` gera o site estático do GitHub Pages (o workflow já define). |
+| `HUB_BASE_PATH` | Subcaminho do site estático, ex.: `/GLHUB` (o workflow descobre sozinho). |
 
 ## Problemas comuns
 

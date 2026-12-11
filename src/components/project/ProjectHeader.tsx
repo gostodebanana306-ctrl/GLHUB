@@ -1,7 +1,8 @@
 'use client'
+import Link from 'next/link'
 import { useState } from 'react'
 import { useRouter } from 'next/navigation'
-import { Archive, Calendar, CheckCircle2, Link2, Settings2, Shuffle, Wand2 } from 'lucide-react'
+import { Archive, Calendar, CheckCircle2, Link2, PencilLine, Settings2, Shuffle, Wand2 } from 'lucide-react'
 import { Avatar, AvatarStack } from '../Avatar'
 import { useHub } from '../HubProvider'
 import { Modal } from '../Modal'
@@ -12,6 +13,7 @@ import { projectHealth, projectProgress, taskCounts } from '@/lib/derive'
 import { GLYPH_LABELS, GLYPHS, resolveIcon } from '@/lib/icon'
 import { PRIORITIES, PROJECT_STATUSES, type IconSpec, type Pillar, type Project, type ProjectLink } from '@/lib/types'
 import { daysUntil, formatDate, STATUS_META } from '@/lib/util'
+import { githubEditUrl, STATIC } from '@/lib/mode'
 
 export function ProjectHeader({ p, pillars, url }: { p: Project; pillars: Pillar[]; url: string }) {
   const { canEdit, run, celebrate, toast } = useHub()
@@ -81,9 +83,9 @@ export function ProjectHeader({ p, pillars, url }: { p: Project; pillars: Pillar
               </span>
             )}
             {p.tags.map((t) => (
-              <a key={t} href={`/projetos?tag=${t}`} className="chip chip-tag">
+              <Link key={t} href={`/projetos?tag=${encodeURIComponent(t)}`} className="chip chip-tag">
                 {t}
-              </a>
+              </Link>
             ))}
           </div>
           <h1 className="display" style={{ fontSize: 'clamp(36px, 4.6vw, 58px)' }}>
@@ -144,6 +146,11 @@ export function ProjectHeader({ p, pillars, url }: { p: Project; pillars: Pillar
               </button>
             )}
           </div>
+        )}
+        {STATIC && githubEditUrl('') && (
+          <a className="btn btn-sm" href={githubEditUrl(`hub/projects/${p.slug}/project.md`)} target="_blank" rel="noreferrer">
+            <PencilLine /> Editar no GitHub
+          </a>
         )}
       </div>
 

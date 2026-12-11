@@ -84,6 +84,13 @@ npm run hub -- show <slug>     # projeto completo com ids
 
 **Guia passo a passo: [`docs/DEPLOY.md`](docs/DEPLOY.md).**
 
+**Jeito mais simples: GitHub Pages.** O workflow `.github/workflows/pages.yml` publica o hub como site estático
+(somente leitura) em `https://<usuario>.github.io/<repositorio>/` a cada push na `main`. Para ativar:
+*Settings → Pages → Source: GitHub Actions*. Para editar, o Claude ou o grupo alteram `hub/` (cada projeto tem o botão
+"Editar no GitHub"). Localmente, `npm run build:pages` gera o site em `out/`.
+
+**Com edição pela interface: servidor.**
+
 O repositório do GitHub funciona como banco de dados: o servidor clona o repo ao subir, cada edição na interface
 vira um commit enviado à `main`, e as mudanças do Claude chegam por `git pull` a cada minuto. Por isso o hub roda
 até em hospedagem gratuita sem disco permanente, como o Render (`render.yaml` pronto). O Railway também funciona (`railway.json`).

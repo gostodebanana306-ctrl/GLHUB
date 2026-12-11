@@ -1,6 +1,8 @@
 // Imagem de compartilhamento gerada para cada projeto (WhatsApp, Slack, redes sociais…).
 import { ImageResponse } from 'next/og'
-import { getProject, readHub } from '@/lib/store'
+import { connection } from 'next/server'
+import { STATIC } from '@/lib/mode'
+import { getProject, listProjectSlugs, readHub } from '@/lib/store'
 import { projectProgress } from '@/lib/derive'
 import { iconColors, iconDataUri, resolveIcon } from '@/lib/icon'
 import { STATUS_META } from '@/lib/util'
@@ -9,7 +11,12 @@ export const size = { width: 1200, height: 630 }
 export const contentType = 'image/png'
 export const alt = 'Projeto no GLHUB'
 
+export async function generateStaticParams() {
+  return (await listProjectSlugs()).map((slug) => ({ slug }))
+}
+
 export default async function Image({ params }: { params: Promise<{ slug: string }> }) {
+  if (!STATIC) await connection() // no servidor, a imagem acompanha o progresso atual
   const { slug } = await params
   const [p, hub] = await Promise.all([getProject(slug), readHub()])
   const title = p?.title ?? 'Projeto'

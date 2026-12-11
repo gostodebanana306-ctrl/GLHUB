@@ -17,10 +17,13 @@
 - 2026-12-11 — Publicação: o repositório GitHub é o armazenamento (`HUB_GIT_REPO`). O servidor clona a `main`,
   faz commit/push de cada edição e puxa a cada 60 s. Permite o Render gratuito. Em conflito, `activity.jsonl` usa
   merge=union e, no restante, a edição da interface prevalece. Guia: `docs/DEPLOY.md`.
+- 2026-12-11 — Também há versão estática (GitHub Pages, `HUB_STATIC=1`), somente leitura, publicada a cada push na `main`.
+  É o caminho mais simples para começar; edição pela interface exige o modo servidor.
 
 ## Próximos passos sugeridos
 
-- Merge do código na `main`, depois @bruno cria o serviço no Render (Blueprint), com token e `HUB_PASSCODE`.
+- Merge do código na `main` e ativar o Pages (Settings → Pages → Source: GitHub Actions).
+- Se o grupo quiser editar pela interface: @bruno cria o serviço no Render (Blueprint), com token e `HUB_PASSCODE`.
 - Depois do deploy: conferir `/api/saude` e compartilhar o link com o grupo.
 - Rodar `/relatorio-hub` toda segunda-feira.
 - Cadastrar os projetos reais do grupo e arquivar os exemplos.

@@ -1,6 +1,6 @@
 'use client'
 import Link from 'next/link'
-import { useMemo, useState } from 'react'
+import { useEffect, useMemo, useState } from 'react'
 import { Columns3, LayoutGrid, List, Plus, Search } from 'lucide-react'
 import { ProjectCard } from './ProjectCard'
 import { AvatarStack } from './Avatar'
@@ -35,6 +35,15 @@ export function ProjectsBrowser({
   const [tag, setTag] = useState<string | null>(initialTag ?? null)
   const [pillar, setPillar] = useState<string | null>(null)
   const [sort, setSort] = useState<Sort>('prioridade')
+
+  // Site estático: o HTML é o mesmo para qualquer filtro, então ?status= e ?tag= são lidos no navegador.
+  useEffect(() => {
+    if (process.env.HUB_STATIC !== '1') return
+    const sp = new URLSearchParams(window.location.search)
+    const st = sp.get('status')
+    if (st && (PROJECT_STATUSES as readonly string[]).includes(st)) setStatus(st)
+    if (sp.get('tag')) setTag(sp.get('tag'))
+  }, [])
 
   const tags = useMemo(() => [...new Set(cards.flatMap((c) => c.tags))].sort(), [cards])
 

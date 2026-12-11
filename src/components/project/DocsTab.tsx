@@ -193,7 +193,7 @@ function FilesSection({ p, files }: { p: Project; files: FileEntry[] }) {
       )}
       <div className="grid" style={{ gridTemplateColumns: 'repeat(auto-fill, minmax(220px, 1fr))', marginTop: 14 }}>
         {files.map((f) => {
-          const href = `/p/${p.slug}/arquivos/${encodeURIComponent(f.name)}`
+          const href = `${process.env.HUB_BASE_PATH ?? ''}/p/${p.slug}/arquivos/${encodeURIComponent(f.name)}`
           return (
             <div key={f.name} className="card" style={{ overflow: 'hidden' }}>
               <a href={href} target="_blank" rel="noreferrer" style={{ display: 'block', height: 120, background: 'var(--panel-2)' }}>

@@ -1,7 +1,9 @@
 // Download dos anexos de um projeto: /p/<slug>/arquivos/<nome>
 import fs from 'node:fs/promises'
 import path from 'node:path'
-import { filePath } from '@/lib/store'
+import { filePath, listFiles, listProjectSlugs } from '@/lib/store'
+import { connection } from 'next/server'
+import { STATIC } from '@/lib/mode'
 
 const TYPES: Record<string, string> = {
   '.png': 'image/png',
@@ -20,8 +22,22 @@ const TYPES: Record<string, string> = {
   '.mp3': 'audio/mpeg',
 }
 
+// Marcador exigido pela exportação estática. No servidor a rota continua dinâmica por causa do connection().
+export const revalidate = 60
+
+export async function generateStaticParams() {
+  const out: { slug: string; file: string }[] = []
+  for (const slug of await listProjectSlugs()) for (const f of await listFiles(slug)) out.push({ slug, file: f.name })
+  // A exportação estática exige ao menos uma rota: sem anexos, gera um arquivo explicativo.
+  if (STATIC && !out.length) out.push({ slug: '_', file: 'leia-me.txt' })
+  return out
+}
+
 export async function GET(_req: Request, { params }: { params: Promise<{ slug: string; file: string }> }) {
+  // Servidor: sempre atual. Site estático (HUB_STATIC=1): gerado uma vez no build.
+  if (!STATIC) await connection()
   const { slug, file } = await params
+  if (STATIC && slug === '_') return new Response('Os anexos ficam em hub/projects/<projeto>/files/.', { headers: { 'Content-Type': 'text/plain; charset=utf-8' } })
   try {
     const p = filePath(slug, decodeURIComponent(file))
     const data = await fs.readFile(p)

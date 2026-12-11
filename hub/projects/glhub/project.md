@@ -150,12 +150,18 @@ phases:
         assignee: claude
         due: 2026-12-11
         notes: Ver docs/DEPLOY.md. render.yaml (plano gratuito), railway.json e /api/saude prontos.
+      - id: t-uzfvct84
+        title: Gerar versão estática para o GitHub Pages
+        status: done
+        assignee: claude
+        due: 2026-12-11
+        notes: Workflow .github/workflows/pages.yml publica a cada push na main (somente leitura, botão "Editar no GitHub").
       - id: t-hub-12
         title: Escolher hospedagem (VPS, Railway ou Render) e configurar HUB_URL
         status: todo
         assignee: bruno
         due: 2027-01-10
-        notes: Recomendação do Claude — Render gratuito via Blueprint (render.yaml). HUB_URL é detectada sozinha.
+        notes: Opções prontas — GitHub Pages (somente leitura, grátis, ativar em Settings → Pages) ou Render gratuito com edição pela interface.
       - id: t-hub-13
         title: Ativar senha de edição e sincronização git
         status: todo
