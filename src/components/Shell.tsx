@@ -27,12 +27,12 @@ import { STATUS_META } from '@/lib/util'
 import { githubRepoUrl, STATIC } from '@/lib/mode'
 
 const NAV = [
-  { href: '/', label: 'Visão geral', icon: LayoutDashboard },
-  { href: '/projetos', label: 'Projetos', icon: FolderKanban },
-  { href: '/prioridades', label: 'Prioridades', icon: Target },
-  { href: '/roadmap', label: 'Roadmap', icon: GanttChart },
-  { href: '/estrategia', label: 'Estratégia', icon: Compass },
-  { href: '/equipe', label: 'Equipe', icon: Users },
+  { href: '/', label: 'Visão geral', icon: LayoutDashboard, hint: 'Resumo do hub: foco, prazos e atividade' },
+  { href: '/projetos', label: 'Projetos', icon: FolderKanban, hint: 'Todas as ideias e projetos, com filtros' },
+  { href: '/prioridades', label: 'Prioridades', icon: Target, hint: 'Impacto × esforço: o que fazer primeiro' },
+  { href: '/roadmap', label: 'Roadmap', icon: GanttChart, hint: 'Linha do tempo das fases de cada projeto' },
+  { href: '/estrategia', label: 'Estratégia', icon: Compass, hint: 'Visão, pilares e objetivos do grupo' },
+  { href: '/equipe', label: 'Equipe', icon: Users, hint: 'Quem faz parte e o que cada um está fazendo' },
 ]
 
 export function Shell({ children }: { children: ReactNode }) {
@@ -66,7 +66,7 @@ export function Shell({ children }: { children: ReactNode }) {
           </span>
         </Link>
         {NAV.map((n) => (
-          <Link key={n.href} href={n.href} className={`nav-item ${isActive(n.href) ? 'active' : ''}`}>
+          <Link key={n.href} href={n.href} title={n.hint} className={`nav-item ${isActive(n.href) ? 'active' : ''}`}> 
             <n.icon />
             {n.label}
             {n.href === '/projetos' && <span className="count">{projects.length}</span>}

@@ -14,7 +14,7 @@ export function ProjectCard({ p }: { p: CardData }) {
         <div className="grow">
           <div className="row between" style={{ alignItems: 'flex-start' }}>
             <div className="pcard-title">{p.title}</div>
-            <PriorityBadge priority={p.priority} />
+            <PriorityBadge priority={p.priority} full />
           </div>
           <div className="pcard-tag" style={{ marginTop: 4 }}>
             {p.tagline || <span className="faint">Sem descrição curta</span>}
@@ -23,12 +23,13 @@ export function ProjectCard({ p }: { p: CardData }) {
       </div>
       <div className="row-wrap">
         <StatusBadge status={p.status} />
-        <HealthChip {...p.health} />
-        {p.tags.slice(0, 2).map((t) => (
-          <span key={t} className="chip chip-tag">
-            {t}
+        {/* Só sinaliza quando precisa de atenção; "saudável" e "entregue" já ficam claros pelo estágio. */}
+        {(p.health.level === 'atencao' || p.health.level === 'risco') && <HealthChip {...p.health} />}
+        {p.tags.includes('exemplo') && (
+          <span className="chip chip-example" title="Projeto de exemplo, criado para mostrar como o hub funciona">
+            Exemplo
           </span>
-        ))}
+        )}
       </div>
       <div className="col" style={{ gap: 7 }}>
         <div className="row between tiny">
