@@ -178,7 +178,7 @@ function PhaseCard({ p, ph, index, total, mine }: { p: Project; ph: Phase; index
             <span className="faint">→</span>
             <DateField value={ph.end} disabled={!canEdit} onChange={(v) => run(updatePhase(p.slug, ph.id, { end: v }))} title="Fim" />
           </div>
-          <div className="row" style={{ gap: 2 }}>
+          <div className="row hover-reveal" style={{ gap: 2 }}>
             {canEdit && (
               <>
                 <button className="btn btn-ghost btn-xs icon-btn" disabled={index === 0} onClick={() => run(movePhase(p.slug, ph.id, -1))} title="Subir">
@@ -358,7 +358,7 @@ function DateField({
             <DueLabel due={value} />
           )
         ) : (
-          <span className="tiny faint" style={{ opacity: 0.6 }}>
+          <span className="tiny faint hover-reveal">
             + prazo
           </span>
         )

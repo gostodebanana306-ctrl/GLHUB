@@ -10,8 +10,9 @@ import type { CardData } from '@/lib/derive'
 import { PRIORITIES, type Priority } from '@/lib/types'
 import { clamp } from '@/lib/util'
 
-const toPct = (v: number) => ((v - 1) / 4) * 84 + 8 // 1..5 → 8%..92%
-const fromPct = (pct: number) => clamp(Math.round(((pct - 8) / 84) * 4 + 1), 1, 5)
+// 1..5 → 15%..85%: margem para o ícone e o nome não encostarem na borda da matriz.
+const toPct = (v: number) => ((v - 1) / 4) * 70 + 15
+const fromPct = (pct: number) => clamp(Math.round(((pct - 15) / 70) * 4 + 1), 1, 5)
 
 export function suggestPriority(ice: number): Priority {
   return ice >= 60 ? 'P0' : ice >= 36 ? 'P1' : ice >= 16 ? 'P2' : 'P3'
@@ -112,8 +113,8 @@ export function PriorityBoard({ cards }: { cards: CardData[] }) {
       <div className="card" style={{ alignSelf: 'start' }}>
         <div className="card-head">
           <div>
-            <h3 className="h3">Ranking ICE</h3>
-            <div className="tiny faint">Impacto × Confiança × Facilidade</div>
+            <h3 className="h3">Ranking sugerido</h3>
+            <div className="tiny faint">Nota ICE = impacto × confiança × facilidade (quanto maior, antes)</div>
           </div>
         </div>
         <div className="card-body col" style={{ gap: 2 }}>
@@ -160,7 +161,7 @@ export function PriorityBoard({ cards }: { cards: CardData[] }) {
         </div>
         <div className="card-body" style={{ paddingTop: 0 }}>
           <div className="tiny faint">
-            A varinha sugere a prioridade pelo ICE (≥60 P0 · ≥36 P1 · ≥16 P2). A decisão final é sempre do grupo.
+            O ícone de varinha mostra a prioridade que a nota sugere (≥60 P0 · ≥36 P1 · ≥16 P2), quando ela difere da atual. A decisão final é sempre do grupo.
           </div>
         </div>
       </div>

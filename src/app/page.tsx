@@ -1,5 +1,5 @@
 import Link from 'next/link'
-import { ArrowRight, CalendarClock, CheckCircle2, Flame, FolderKanban, Rocket, Sparkles } from 'lucide-react'
+import { ArrowRight, CalendarClock, CheckCircle2, Flame, Rocket, Sparkles } from 'lucide-react'
 import { allActivity, getStrategy, listProjects, readHub } from '@/lib/store'
 import { allTasks, krProgress, priorityRank, projectProgress, toCardData } from '@/lib/derive'
 import { PROJECT_STATUSES } from '@/lib/types'
@@ -9,11 +9,12 @@ import { Avatar } from '@/components/Avatar'
 import { Greeting } from '@/components/Greeting'
 import { ProjectCard } from '@/components/ProjectCard'
 import { Bar, ClaudeMark, DueLabel, ProgressRing, ProjectIcon } from '@/components/ui'
+import { Onboarding } from '@/components/Onboarding'
 
 export default async function Dashboard() {
-  const [projects, activity, strategy, hub] = await Promise.all([listProjects(), allActivity(8), getStrategy(), readHub()])
+  const [projects, activity, strategy, hub] = await Promise.all([listProjects(), allActivity(5), getStrategy(), readHub()])
   const active = projects.filter((p) => ['planejamento', 'execucao', 'revisao'].includes(p.status))
-  const focus = [...active].sort((a, b) => priorityRank(b) - priorityRank(a)).slice(0, 3)
+  const focus = [...active].sort((a, b) => priorityRank(b) - priorityRank(a)).slice(0, 4)
   const tasks = projects.flatMap((p) => allTasks(p).map((t) => ({ ...t, project: p })))
   const open = tasks.filter((t) => t.status !== 'done')
   const doneCount = tasks.length - open.length
@@ -26,6 +27,7 @@ export default async function Dashboard() {
     .slice(0, 6)
   const byStatus = PROJECT_STATUSES.map((s) => ({ s, n: projects.filter((p) => p.status === s).length })).filter((x) => x.n)
   const okr = strategy.objectives[0]
+  const examples = projects.filter((p) => p.tags.includes('exemplo')).length
 
   return (
     <div className="col" style={{ gap: 26 }}>
@@ -57,15 +59,16 @@ export default async function Dashboard() {
         </div>
       </section>
 
+      <Onboarding examples={examples} />
+
       {/* KPIs */}
       <section className="grid g4 stagger">
         <div className="card stat">
           <span className="stat-label">
-            <Rocket color="var(--accent)" /> Projetos em movimento
+            <Rocket color="var(--accent)" /> Projetos ativos
           </span>
           <span className="stat-value">{active.length}</span>
-          <span className="tiny faint">de {projects.length} no hub</span>
-          <FolderKanban className="spark" />
+          <span className="tiny faint">de {projects.length} no hub (planejando, executando ou em revisão)</span>
         </div>
         <div className="card stat" style={{ flexDirection: 'row', alignItems: 'center', gap: 16 }}>
           <ProgressRing value={avg} size={64} stroke={6} />
@@ -76,17 +79,17 @@ export default async function Dashboard() {
         </div>
         <div className="card stat">
           <span className="stat-label">
-            <Flame color="var(--accent-3)" /> Tarefas abertas
+            <Flame color="var(--accent-3)" /> Tarefas em aberto
           </span>
           <span className="stat-value">{open.length}</span>
           <span className="tiny faint">{doneCount} concluídas no total</span>
         </div>
         <div className="card stat">
           <span className="stat-label">
-            <CheckCircle2 color="var(--good)" /> Entregues
+            <CheckCircle2 color="var(--good)" /> Projetos entregues
           </span>
           <span className="stat-value">{delivered}</span>
-          <span className="tiny faint">projetos concluídos</span>
+          <span className="tiny faint">marcados como concluídos</span>
         </div>
       </section>
 
@@ -102,10 +105,10 @@ export default async function Dashboard() {
                 </h2>
               </div>
               <Link href="/prioridades" className="btn btn-ghost btn-sm">
-                Matriz <ArrowRight size={14} />
+                Ver prioridades <ArrowRight size={14} />
               </Link>
             </div>
-            <div className="grid g3 stagger">
+            <div className="grid stagger focus-grid">
               {focus.map((p) => (
                 <ProjectCard key={p.slug} p={toCardData(p)} />
               ))}
@@ -120,7 +123,7 @@ export default async function Dashboard() {
           {/* Pipeline */}
           <div className="card card-pad">
             <div className="row between">
-              <h3 className="h3">Pipeline de criação</h3>
+              <h3 className="h3">Projetos por estágio</h3>
               <span className="tiny faint">{projects.length} projetos</span>
             </div>
             <div style={{ display: 'flex', height: 12, borderRadius: 99, overflow: 'hidden', gap: 3, marginTop: 16 }}>
@@ -220,8 +223,9 @@ export default async function Dashboard() {
           </div>
 
           <div className="card">
-            <div className="card-head">
+            <div className="card-head row between">
               <h3 className="h3">Atividade recente</h3>
+              <span className="tiny faint">últimas 5</span>
             </div>
             <div className="card-body">
               <ActivityFeed items={activity} showProject />

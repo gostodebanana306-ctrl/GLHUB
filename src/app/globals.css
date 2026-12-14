@@ -529,3 +529,54 @@ button.chip:hover { border-color: var(--border-strong); }
   .hide-sm { display: none !important; }
 }
 @media (max-width: 560px) { .g4 { grid-template-columns: 1fr 1fr; } }
+
+/* ───────── Refinamentos de clareza (v2) ───────── */
+/* Filtros compactos da página de projetos */
+.filters { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.filter {
+  position: relative; display: inline-flex; align-items: center; gap: 6px; height: 34px; padding: 0 30px 0 12px;
+  border-radius: 999px; border: 1px solid var(--border); background: var(--panel); font-size: 13px; cursor: pointer;
+  transition: border-color 0.15s, background 0.15s;
+}
+.filter:hover { border-color: var(--border-strong, var(--border)); background: var(--panel-2); }
+.filter > span { color: var(--muted); }
+.filter select {
+  appearance: none; background: transparent; border: 0; outline: none; color: var(--text); font: inherit; font-weight: 600;
+  cursor: pointer; padding: 0; max-width: 190px;
+}
+.filter select option { background: var(--panel-solid); color: var(--text); font-weight: 400; }
+.filter::after {
+  content: ''; position: absolute; right: 12px; top: 50%; width: 6px; height: 6px; margin-top: -5px;
+  border-right: 1.5px solid var(--muted); border-bottom: 1.5px solid var(--muted); transform: rotate(45deg); pointer-events: none;
+}
+.filter.on { border-color: color-mix(in srgb, var(--accent) 55%, transparent); background: color-mix(in srgb, var(--accent) 10%, var(--panel)); }
+
+/* Selo de projeto de exemplo */
+.chip-example {
+  color: var(--muted); background: transparent; border: 1px dashed color-mix(in srgb, var(--muted) 55%, transparent);
+  font-size: 11px; letter-spacing: 0.02em;
+}
+
+/* Cartões de projeto mais arejados */
+.pcard { gap: 16px; }
+.pcard .prio { white-space: nowrap; }
+
+/* "Por onde começar" */
+.onboarding { padding: 22px 24px; border-color: color-mix(in srgb, var(--accent) 30%, var(--border)); }
+.onboarding-steps { list-style: none; margin: 16px 0 0; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+.onboarding-steps li { display: flex; gap: 12px; padding: 14px; border-radius: 14px; background: var(--panel-2); border: 1px solid var(--border); }
+.onboarding-num {
+  flex: none; width: 26px; height: 26px; border-radius: 50%; display: grid; place-items: center; font-size: 12px; font-weight: 700;
+  color: var(--accent); background: color-mix(in srgb, var(--accent) 14%, transparent);
+}
+.onboarding-note { margin: 14px 0 0; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+@media (max-width: 900px) { .onboarding-steps { grid-template-columns: 1fr; } }
+
+/* Controles secundários só aparecem ao passar o mouse (em telas sem mouse, ficam sempre visíveis) */
+@media (hover: hover) {
+  .hover-reveal { opacity: 0; transition: opacity 0.15s; }
+  .card:hover .hover-reveal, .task:hover .hover-reveal, .hover-reveal:focus-within, .hover-reveal:focus { opacity: 1; }
+}
+.filter select { width: auto; }
+.focus-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+@media (max-width: 900px) { .focus-grid { grid-template-columns: 1fr; } }

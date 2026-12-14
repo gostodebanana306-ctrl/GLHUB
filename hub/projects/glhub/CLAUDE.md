@@ -20,6 +20,9 @@
 - 2026-12-11 — Também há versão estática (GitHub Pages, `HUB_STATIC=1`), somente leitura, publicada a cada push na `main`.
   É o caminho mais simples para começar; edição pela interface exige o modo servidor.
 
+- 2026-12-14 — Rodada de usabilidade: "Por onde começar" na página inicial, selo Exemplo, filtros compactos e rótulos sem jargão.
+  Retorno recebido: nota 7, com a parte inicial elogiada.
+
 ## Próximos passos sugeridos
 
 - Merge do código na `main` e ativar o Pages (Settings → Pages → Source: GitHub Actions).

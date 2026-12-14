@@ -69,12 +69,15 @@ export function ProjectsBrowser({
             <Search size={15} className="faint" style={{ position: 'absolute', left: 12, top: 11 }} />
             <input className="input" placeholder="Filtrar por nome, tag…" value={q} onChange={(e) => setQ(e.target.value)} style={{ paddingLeft: 34 }} />
           </div>
-          <select className="select" style={{ width: 150 }} value={sort} onChange={(e) => setSort(e.target.value as Sort)}>
-            <option value="prioridade">Prioridade</option>
-            <option value="recentes">Mais recentes</option>
-            <option value="progresso">Progresso</option>
-            <option value="nome">Nome</option>
-          </select>
+          <label className="filter">
+            <span>Ordenar por</span>
+            <select value={sort} onChange={(e) => setSort(e.target.value as Sort)}>
+              <option value="prioridade">Prioridade</option>
+              <option value="recentes">Mais recentes</option>
+              <option value="progresso">Progresso</option>
+              <option value="nome">Nome</option>
+            </select>
+          </label>
         </div>
         <div className="row" style={{ gap: 10 }}>
           <div className="seg">
@@ -91,32 +94,26 @@ export function ProjectsBrowser({
         </div>
       </div>
 
-      <div className="row-wrap" style={{ gap: 6 }}>
-        {view !== 'quadro' &&
-          PROJECT_STATUSES.map((s) => (
-            <button key={s} className={`chip ${status === s ? 'on' : ''}`} onClick={() => setStatus(status === s ? null : s)}>
-              <span className="dot" style={{ color: STATUS_META[s].color }} />
-              {STATUS_META[s].label}
-            </button>
-          ))}
-        <span style={{ width: 8 }} />
-        {PRIORITIES.map((p) => (
-          <button key={p} className={`chip ${prio === p ? 'on' : ''}`} onClick={() => setPrio(prio === p ? null : p)}>
-            <span className="mono" style={{ color: PRIORITY_META[p].color }}>{p}</span>
+      {/* Filtros compactos: um seletor por critério, em vez de dezenas de botões. */}
+      <div className="filters">
+        {view !== 'quadro' && (
+          <FilterSelect label="Estágio" value={status} onChange={setStatus}
+            options={PROJECT_STATUSES.map((s) => ({ value: s, label: STATUS_META[s].label }))} />
+        )}
+        <FilterSelect label="Prioridade" value={prio} onChange={setPrio}
+          options={PRIORITIES.map((p) => ({ value: p, label: `${p} · ${PRIORITY_META[p].label}` }))} />
+        {pillars.length > 0 && (
+          <FilterSelect label="Pilar" value={pillar} onChange={setPillar} options={pillars.map((p) => ({ value: p.id, label: p.title }))} />
+        )}
+        {tags.length > 0 && <FilterSelect label="Tag" value={tag} onChange={setTag} options={tags.map((t) => ({ value: t, label: `#${t}` }))} />}
+        {(status || prio || pillar || tag || q) && (
+          <button className="btn btn-ghost btn-sm" onClick={() => { setStatus(null); setPrio(null); setPillar(null); setTag(null); setQ('') }}>
+            Limpar filtros
           </button>
-        ))}
-        <span style={{ width: 8 }} />
-        {pillars.map((p) => (
-          <button key={p.id} className={`chip ${pillar === p.id ? 'on' : ''}`} onClick={() => setPillar(pillar === p.id ? null : p.id)}>
-            <span className="dot" style={{ color: p.color ?? 'var(--accent)' }} />
-            {p.title}
-          </button>
-        ))}
-        {tags.map((t) => (
-          <button key={t} className={`chip chip-tag ${tag === t ? 'on' : ''}`} onClick={() => setTag(tag === t ? null : t)}>
-            {t}
-          </button>
-        ))}
+        )}
+        <span className="tiny faint" style={{ marginLeft: 'auto' }}>
+          {filtered.length} de {cards.length} projeto{cards.length === 1 ? '' : 's'}
+        </span>
       </div>
 
       {view === 'galeria' && (
@@ -253,5 +250,26 @@ function ListView({ cards }: { cards: CardData[] }) {
         </Link>
       ))}
     </div>
+  )
+}
+
+function FilterSelect(props: {
+  label: string
+  value: string | null
+  onChange: (v: string | null) => void
+  options: { value: string; label: string }[]
+}) {
+  return (
+    <label className={`filter ${props.value ? 'on' : ''}`}>
+      <span>{props.label}</span>
+      <select value={props.value ?? ''} onChange={(e) => props.onChange(e.target.value || null)}>
+        <option value="">Todos</option>
+        {props.options.map((o) => (
+          <option key={o.value} value={o.value}>
+            {o.label}
+          </option>
+        ))}
+      </select>
+    </label>
   )
 }
