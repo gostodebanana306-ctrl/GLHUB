@@ -54,7 +54,7 @@ export default async function Dashboard() {
                 <Avatar key={m.id} id={m.id} />
               ))}
             </span>
-            <span className="small muted">{hub.members.length} membros, incluindo o Claude</span>
+            <span className="small muted">{hub.members.length === 1 ? 'Só o Claude por enquanto: chame o grupo em Equipe' : `${hub.members.length} membros, incluindo o Claude`}</span>
           </div>
         </div>
       </section>
@@ -124,7 +124,7 @@ export default async function Dashboard() {
           <div className="card card-pad">
             <div className="row between">
               <h3 className="h3">Projetos por estágio</h3>
-              <span className="tiny faint">{projects.length} projetos</span>
+              <span className="tiny faint">{projects.length} projeto{projects.length === 1 ? '' : 's'}</span>
             </div>
             <div style={{ display: 'flex', height: 12, borderRadius: 99, overflow: 'hidden', gap: 3, marginTop: 16 }}>
               {byStatus.map(({ s, n }) => (
@@ -214,7 +214,7 @@ export default async function Dashboard() {
             </p>
             <div className="terminal">
               <span className="p">›</span> /relatorio-hub{'\n'}
-              <span className="p">›</span> /evoluir-projeto ritmo{'\n'}
+              <span className="p">›</span> /evoluir-projeto glhub{'\n'}
               <span className="p">›</span> /novo-projeto "minha ideia"
             </div>
             <Link href="/guia" className="btn btn-claude btn-sm" style={{ marginTop: 14 }}>

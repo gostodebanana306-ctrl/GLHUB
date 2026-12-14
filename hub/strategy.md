@@ -24,11 +24,11 @@ objectives:
     key_results:
       - id: kr-1
         title: Projetos lançados publicamente
-        current: 1
+        current: 0
         target: 2
       - id: kr-2
         title: Pessoas usando nossas criações
-        current: 140
+        current: 0
         target: 500
         unit: pessoas
   - id: o-2027-2
@@ -36,12 +36,12 @@ objectives:
     key_results:
       - id: kr-3
         title: Tarefas concluídas por semana (média)
-        current: 9
+        current: 0
         target: 15
         unit: tarefas
       - id: kr-4
         title: Projetos com revisão semanal em dia
-        current: 60
+        current: 0
         target: 100
         unit: "%"
 principles:

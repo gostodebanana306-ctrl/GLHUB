@@ -23,10 +23,12 @@
 - 2026-12-14 — Rodada de usabilidade: "Por onde começar" na página inicial, selo Exemplo, filtros compactos e rótulos sem jargão.
   Retorno recebido: nota 7, com a parte inicial elogiada.
 
+- 2026-12-14 — Projetos e membros de exemplo removidos a pedido do grupo; números fictícios zerados.
+
 ## Próximos passos sugeridos
 
 - Merge do código na `main` e ativar o Pages (Settings → Pages → Source: GitHub Actions).
-- Se o grupo quiser editar pela interface: @bruno cria o serviço no Render (Blueprint), com token e `HUB_PASSCODE`.
+- Cadastrar as pessoas reais do grupo em `hub/hub.yml` e os projetos reais.
+- Se o grupo quiser editar pela interface: criar o serviço no Render (Blueprint), com token e `HUB_PASSCODE`.
 - Depois do deploy: conferir `/api/saude` e compartilhar o link com o grupo.
 - Rodar `/relatorio-hub` toda segunda-feira.
-- Cadastrar os projetos reais do grupo e arquivar os exemplos.

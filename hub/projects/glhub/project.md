@@ -7,11 +7,7 @@ scores:
   impacto: 5
   esforco: 3
   confianca: 5
-owner: ana
 members:
-  - ana
-  - bruno
-  - carla
   - claude
 tags:
   - plataforma
@@ -21,7 +17,7 @@ icon:
   glyph: constelacao
   hue: 258
 created: 2026-12-10
-updated: 2026-12-11
+updated: 2026-12-14
 start: 2026-12-10
 due: 2027-01-31
 links:
@@ -33,12 +29,12 @@ objectives:
     key_results:
       - id: kr-hub-1
         title: Projetos do grupo cadastrados
-        current: 5
+        current: 0
         target: 10
         unit: projetos
       - id: kr-hub-2
         title: Membros ativos por semana
-        current: 3
+        current: 0
         target: 3
         unit: pessoas
   - id: o-hub-2
@@ -46,7 +42,7 @@ objectives:
     key_results:
       - id: kr-hub-3
         title: Projetos com memória do Claude atualizada no mês
-        current: 2
+        current: 0
         target: 5
 risks:
   - id: r-hub-1
@@ -113,13 +109,11 @@ phases:
         assignee: claude
       - id: t-hub-8
         title: Revisar textos e fluxos com o grupo
-        status: doing
-        assignee: ana
+        status: todo
         due: 2026-12-18
       - id: t-hub-9
         title: Identidade visual própria (logo do grupo)
         status: todo
-        assignee: carla
         due: 2026-12-20
   - id: f-hub-4
     title: Claude no time
@@ -159,13 +153,11 @@ phases:
       - id: t-hub-12
         title: Escolher hospedagem (VPS, Railway ou Render) e configurar HUB_URL
         status: todo
-        assignee: bruno
         due: 2027-01-10
         notes: Opções prontas — GitHub Pages (somente leitura, grátis, ativar em Settings → Pages) ou Render gratuito com edição pela interface.
       - id: t-hub-13
         title: Ativar senha de edição e sincronização git
         status: todo
-        assignee: bruno
         notes: Criar token fine-grained (Contents read/write) e preencher HUB_GIT_TOKEN e HUB_PASSCODE no painel.
       - id: t-hub-14
         title: Cadastrar todos os projetos reais do grupo

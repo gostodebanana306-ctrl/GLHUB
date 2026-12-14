@@ -105,6 +105,18 @@ O texto aceita **negrito**, `código` e @menções (`@ana`).
 10. A memória (`CLAUDE.md` do projeto) deve ser **curta e atual**: Contexto, Decisões (com data) e
     Próximos passos sugeridos. Reescreva seções desatualizadas em vez de só acrescentar.
 
+## Quem está pedindo (várias pessoas usam o hub)
+
+Pessoas diferentes do grupo usam o próprio Claude Code neste repositório (guia: [docs/COLABORAR.md](docs/COLABORAR.md)).
+- No começo da conversa, se você não sabe quem está pedindo, pergunte o nome. Se a pessoa não está em `hub/hub.yml`,
+  adicione-a (`id` = primeiro nome em minúsculas, sem acento; `name`; `role` se ela disser; uma `color` hex diferente das outras).
+- Comentários e decisões que a pessoa ditar são registrados no nome dela: `npm run -s hub -- log <slug> <id-da-pessoa> "texto" comment`.
+  O que você mesmo fez continua com autor `claude`.
+- Ao criar um projeto para alguém, use essa pessoa como `owner` e inclua-a em `members`.
+- Antes de editar, atualize o repositório (`git pull`): outras pessoas e o próprio hub fazem commits na `main`.
+- No fim, envie as mudanças. Numa sessão na nuvem (claude.ai/code), abra um pull request para a `main` e diga à pessoa
+  para clicar em **Merge**. No computador da pessoa, faça commit e push direto na `main` se ela pedir.
+
 ## Boas práticas de planejamento
 
 - Fases são **marcos com entrega clara** (3 a 6 por projeto). Tarefas cabem em **1 a 3 dias** e começam com verbo.

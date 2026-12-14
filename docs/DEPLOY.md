@@ -24,7 +24,7 @@ O workflow `.github/workflows/pages.yml` gera o hub como HTML a cada push na `ma
 Como funciona no dia a dia:
 - A página de cada projeto tem o botão **"Editar no GitHub"**, que abre o `project.md` no editor do próprio GitHub.
   Ao salvar (commit na `main`), o site é atualizado sozinho.
-- Peça ao Claude ("/evoluir-projeto ritmo", "/relatorio-hub"…). Quando as mudanças dele chegam à `main`, o site é atualizado.
+- Peça ao Claude ("/evoluir-projeto glhub", "/relatorio-hub"…). Quando as mudanças dele chegam à `main`, o site é atualizado.
 - O GitHub Pages gratuito exige repositório **público**, então tudo o que está em `hub/` fica visível.
   Para um hub privado, use a opção 2 com o repositório privado, ou o Pages privado dos planos pagos do GitHub.
 
@@ -96,7 +96,7 @@ detectado sozinho. Para tirar o hub dos buscadores, mantendo os links funcionand
 
 O site mostra o que está na `main`. Então:
 
-- **Claude Code no seu computador** (no clone do repositório): peça a mudança, por exemplo "/evoluir-projeto ritmo", e depois
+- **Claude Code no seu computador** (no clone do repositório): peça a mudança, por exemplo "/evoluir-projeto glhub", e depois
   peça para ele fazer commit e push na `main`. Em até 1 minuto aparece no hub.
 - **Claude Code na nuvem** (claude.ai/code): ele trabalha numa branch própria. Faça o merge do pull request na `main`
   ou peça explicitamente para enviar direto na `main`.

@@ -9,6 +9,7 @@ import { DueLabel, ProjectIcon } from './ui'
 import { saveHubInfo, saveMembers } from '@/app/actions'
 import type { IconSpec, Member, TaskStatus } from '@/lib/types'
 import { TASK_META } from '@/lib/util'
+import { githubRepoUrl } from '@/lib/mode'
 
 export interface MemberLoad {
   id: string
@@ -40,6 +41,8 @@ export function TeamView({ hubName, tagline, loads }: { hubName: string; tagline
           </button>
         )}
       </header>
+
+      {!members.some((m) => !m.ai) && <InviteCard />}
 
       <div className="grid stagger" style={{ gridTemplateColumns: 'repeat(auto-fill, minmax(320px, 1fr))' }}>
         {members.map((m) => {
@@ -183,5 +186,44 @@ function TeamEditor({ hubName, tagline, onClose }: { hubName: string; tagline: s
         </div>
       </div>
     </Modal>
+  )
+}
+
+/** Quando só o Claude está no hub: como trazer o grupo para dentro. */
+function InviteCard() {
+  const repo = githubRepoUrl() || 'https://github.com/gostodebanana306-ctrl/GLHUB'
+  return (
+    <section className="card onboarding">
+      <div className="eyebrow">Traga o grupo</div>
+      <h2 className="h3" style={{ marginTop: 6, fontSize: 18 }}>
+        Ainda não há pessoas na equipe
+      </h2>
+      <ol className="onboarding-steps">
+        <li>
+          <span className="onboarding-num">1</span>
+          <div className="col" style={{ gap: 6 }}>
+            <strong>Dê acesso no GitHub</strong>
+            <span className="small muted">Em Settings → Collaborators do repositório, adicione o usuário do GitHub de cada pessoa.</span>
+          </div>
+        </li>
+        <li>
+          <span className="onboarding-num">2</span>
+          <div className="col" style={{ gap: 6 }}>
+            <strong>Cada um usa o próprio Claude</strong>
+            <span className="small muted">No Claude Code, abrindo este repositório. Na primeira vez, o Claude pergunta o nome e cadastra a pessoa aqui.</span>
+          </div>
+        </li>
+        <li>
+          <span className="onboarding-num">3</span>
+          <div className="col" style={{ gap: 6 }}>
+            <strong>Mande o guia</strong>
+            <span className="small muted">O passo a passo completo está em docs/COLABORAR.md.</span>
+            <a className="small grad-text" style={{ fontWeight: 600, width: 'fit-content' }} href={`${repo}/blob/main/docs/COLABORAR.md`} target="_blank" rel="noreferrer">
+              Abrir o guia →
+            </a>
+          </div>
+        </li>
+      </ol>
+    </section>
   )
 }

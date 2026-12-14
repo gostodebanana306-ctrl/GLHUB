@@ -35,12 +35,12 @@ const SKILLS = [
     text: 'Cria a pasta, escreve visão e problema, sugere prioridade, pilar e um ícone. A ideia ganha página na hora.',
   },
   {
-    cmd: '/planejar-projeto ritmo',
+    cmd: '/planejar-projeto nome-do-projeto',
     title: 'Planejamento completo',
     text: 'Quebra o projeto em fases com objetivos, tarefas com responsáveis e prazos, OKRs e mapa de riscos.',
   },
   {
-    cmd: '/evoluir-projeto loja-de-presets',
+    cmd: '/evoluir-projeto glhub',
     title: 'Iteração da etapa atual',
     text: 'Lê tudo (inclusive a conversa), atualiza status, propõe próximos passos, cria documentos, responde @claude e atualiza a memória.',
   },
@@ -146,9 +146,9 @@ export default function GuiaPage() {
           {'\n'}
           <span className="p">$</span> npm run hub -- check           <span style={{ color: '#7d7d92' }}># valida todos os arquivos do hub</span>
           {'\n'}
-          <span className="p">$</span> npm run hub -- show ritmo      <span style={{ color: '#7d7d92' }}># detalhes de um projeto</span>
+          <span className="p">$</span> npm run hub -- show glhub      <span style={{ color: '#7d7d92' }}># detalhes de um projeto</span>
           {'\n'}
-          <span className="p">$</span> npm run hub -- log ritmo claude &quot;texto&quot;  <span style={{ color: '#7d7d92' }}># registra atividade</span>
+          <span className="p">$</span> npm run hub -- log glhub claude &quot;texto&quot;  <span style={{ color: '#7d7d92' }}># registra atividade</span>
         </div>
         <Link href="/projetos" className="btn btn-claude btn-sm" style={{ marginTop: 16 }}>
           Escolher um projeto para evoluir <ArrowRight size={14} />
