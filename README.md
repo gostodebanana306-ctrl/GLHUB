@@ -80,6 +80,10 @@ npm run hub -- check           # valida todos os arquivos
 npm run hub -- show <slug>     # projeto completo com ids
 ```
 
+## Colaborando com o seu Claude
+
+Qualquer pessoa do grupo pode criar e atualizar projetos pelo próprio Claude Code: veja [`docs/COLABORAR.md`](docs/COLABORAR.md).
+
 ## Colocando no ar para o grupo
 
 **Guia passo a passo: [`docs/DEPLOY.md`](docs/DEPLOY.md).**
